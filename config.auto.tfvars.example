@@ -1,0 +1,24 @@
+# Copy to config.auto.tfvars and edit for your environment.
+libvirt_uri = "qemu:///system"
+project     = "homelab"
+
+# Storage
+pool_name       = "vms"
+pool_path       = "/var/lib/libvirt/vms-pool"
+base_image_path = "/var/lib/libvirt/images/noble-server-cloudimg-amd64.img"
+
+# Guest login
+vm_user = "ubuntu"
+# Paste a key string, or read one from disk:
+#   ssh_public_key = file("~/.ssh/id_ed25519.pub")
+ssh_public_key = "ssh-ed25519 AAAA... you@host"
+
+# Networking. gateway/dns default to the CIDR's first host if left blank.
+network_name = "default"
+network_cidr = "192.168.127.0/24"
+gateway      = ""
+dns_servers  = []
+
+# Optional project domain + self-signed TLS.
+domain     = "homelab"
+enable_tls = true

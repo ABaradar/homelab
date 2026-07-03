@@ -1,0 +1,45 @@
+#cloud-config
+hostname: ${hostname}
+fqdn: ${fqdn}
+# We render /etc/hosts ourselves (below) so cross-VM entries survive reboots.
+manage_etc_hosts: false
+users:
+  - name: ${vm_user}
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: sudo
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ${ssh_key}
+ssh_pwauth: false
+package_update: true
+
+write_files:
+  - path: /etc/hosts
+    permissions: '0644'
+    content: |
+      127.0.0.1 localhost
+      127.0.1.1 ${fqdn} ${hostname}
+      ::1 ip6-localhost ip6-loopback
+      fe00::0 ip6-localnet
+      ff00::0 ip6-mcastprefix
+      ff02::1 ip6-allnodes
+      ff02::2 ip6-allrouters
+      # vms-managed
+      ${indent(6, hosts_block)}
+%{ if tls_enabled ~}
+  - path: /usr/local/share/ca-certificates/${project}-ca.crt
+    permissions: '0644'
+    content: |
+      ${indent(6, ca_cert)}
+  - path: /etc/ssl/certs/${fqdn}.crt
+    permissions: '0644'
+    content: |
+      ${indent(6, server_cert)}
+  - path: /etc/ssl/private/${fqdn}.key
+    permissions: '0600'
+    content: |
+      ${indent(6, server_key)}
+
+runcmd:
+  - update-ca-certificates
+%{ endif ~}

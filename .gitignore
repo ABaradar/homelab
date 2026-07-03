@@ -1,0 +1,12 @@
+# Terraform state (may contain private keys and sensitive output values)
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# User-specific variable files (use *.example counterparts as templates)
+config.auto.tfvars
+vms.auto.tfvars
+
+# Generated TLS certs, keys, and host entries
+generated/
